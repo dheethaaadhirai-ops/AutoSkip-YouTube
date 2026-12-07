@@ -1,22 +1,33 @@
 /**
  * AutoSkip YouTube
  *
- * This is the main entry point of our browser extension.
- * The browser loads this script when a matching YouTube page is opened.
+ * Main entry point of our browser extension.
  */
 
-// Display a message in the browser's developer console.
-// This helps us confirm that the extension's script is running.
+// Confirm that our content script is running.
 console.log("AutoSkip YouTube: Extension loaded!");
 
-// Define the function responsible for initializing our extension.
 function initializeAutoSkip() {
-        
-    // For now, we simply display a message.
-    // In future steps, this function will coordinate ad detection
-    // and automatically click the Skip Ad button when available.
+
     console.log("AutoSkip: Waiting for skippable ads...");
+
+    // Check for the Skip Ad button every second.
+    const detectionInterval = setInterval(() => {
+
+        // Call the function defined in detector.js.
+        const skipButton = findSkipButton();
+
+        // Check whether a visible Skip Ad button was found.
+        if (skipButton) {
+
+            console.log("AutoSkip: Skip Ad button detected!");
+
+            // Stop checking after finding the button.
+            clearInterval(detectionInterval);
+        }
+
+    }, 1000);
 }
 
-// Call the initialization function to start the extension.
+// Start the extension.
 initializeAutoSkip();
