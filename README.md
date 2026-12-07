@@ -1,36 +1,39 @@
 # AutoSkip YouTube
 
-A cross-browser extension designed to automatically interact with YouTube's available Skip Ad controls.
+A cross-browser browser extension that automatically interacts
+with YouTube's available Skip Ad controls.
 
-## 1. Project Overview
+## Project Overview
 
-AutoSkip YouTube is an open-source browser extension project developed using JavaScript and WebExtensions technology.
+AutoSkip YouTube is an open-source project developed using
+JavaScript and the WebExtensions architecture.
 
-The objective is to detect when YouTube makes its Skip Ad button available and eventually automate the clicking process.
+Its objective is to detect and automatically click YouTube's
+Skip Ad button when it becomes available.
 
-The project also aims to help beginners understand how browser extensions work through practical implementation and code explanations.
+This project also serves as a beginner-friendly learning
+resource for browser extension development.
 
-## 2. Project Objectives
+## Objectives
 
-- Detect YouTube's available Skip Ad button.
-- Automate clicking when the button becomes available.
-- Develop a shared codebase for multiple WebExtensions-compatible browsers.
-- Provide beginner-friendly explanations of the technologies and programming concepts used.
+- Detect available Skip Ad buttons.
+- Automatically click eligible buttons.
+- Monitor dynamic webpage changes.
+- Develop a shared codebase for compatible browsers.
+- Explain the programming concepts used.
 
-**Important:** The extension only targets advertisements that YouTube allows users to skip. It does not attempt to bypass non-skippable advertisements.
-
-## 3. Technologies Used
+## Technologies
 
 | Technology | Purpose |
 |---|---|
-| HTML | Structure of extension interfaces (planned). |
-| CSS | Styling extension interfaces (planned). |
-| JavaScript | Core extension functionality. |
-| WebExtensions API | Browser extension architecture. |
-| JSON | Extension configuration through manifest.json. |
-| Git and GitHub | Version control and project collaboration. |
+| JavaScript | Core functionality |
+| JSON | Extension configuration |
+| HTML/CSS | Future extension interface |
+| WebExtensions | Browser extension architecture |
+| MutationObserver | Monitor webpage changes |
+| Git/GitHub | Version control |
 
-## 4. Project Structure
+## Project Structure
 
 ```text
 AutoSkip-YouTube/
@@ -45,85 +48,68 @@ AutoSkip-YouTube/
 └── LICENSE
 ```
 
-### Understanding the Files
+## Understanding the Code
 
-**manifest.json**
-- Acts as the configuration file of the browser extension.
-- Defines the extension's name, version, permissions and content scripts.
-- Specifies which webpages the extension can interact with.
+This project follows a learn-by-building approach. Each file introduces different concepts in browser extension development.
 
-**src/content.js**
-- Acts as the main entry point.
-- Coordinates the extension's functionality.
-- Calls the detection function.
+### 1. `manifest.json`: The Extension Configuration
 
-**src/detector.js**
-- Contains the function responsible for locating YouTube's Skip Ad button.
-- Uses DOM manipulation techniques to identify webpage elements.
+Defines how the browser recognises and loads our extension.
 
-**README.md**
-- Provides project documentation and beginner-friendly explanations.
+Concepts covered:
+- JSON syntax and key-value pairs
+- Manifest V3
+- Content script registration
+- Host permissions
+- JavaScript execution order
 
-## 5. Understanding the Code
+### 2. `content.js`: The Main Controller
 
-This project is also intended as a practical learning resource.
+Acts as the entry point and coordinates the extension's functionality.
 
-The following concepts are introduced through implementation:
+Concepts covered:
+- JavaScript functions
+- Function invocation
+- Conditional statements
+- MutationObserver
+- Event-driven programming
+- WeakSet
+- DOM interaction
 
-| Concept | Explanation |
-|---|---|
-| Browser Extensions | Applications that extend browser functionality. |
-| Manifest V3 | A browser extension configuration standard. |
-| Content Scripts | Scripts that interact with webpages. |
-| JavaScript Functions | Reusable blocks of executable code. |
-| DOM | Document Object Model, representing webpage elements. |
-| CSS Selectors | Patterns used to identify HTML elements. |
-| querySelector() | JavaScript method for locating webpage elements. |
-| setInterval() | Executes a function repeatedly at specified intervals. |
-| clearInterval() | Stops a repeating interval. |
+### 3. `detector.js`: The Detection Module
 
-## 6. Current Development Status
+Contains the logic responsible for locating YouTube's available Skip Ad button.
 
-| Feature | Status |
-|---|---|
-| Initial extension manifest | Implemented |
-| Content script | Implemented |
-| Skip Ad button detection logic | Implemented, pending browser testing |
-| Detection and content script integration | Implemented, pending browser testing |
-| Automatic button clicking | Planned |
-| MutationObserver-based detection | Planned |
-| Browser compatibility testing | Pending |
-| Extension popup and settings | Planned |
+Concepts covered:
+- Document Object Model (DOM)
+- HTML elements
+- CSS selectors
+- `querySelectorAll()`
+- `for...of` loops
+- `getComputedStyle()`
+- Boolean conditions
+- Return values and `null`
 
-## 7. Installation and Testing
+### 4. How the Components Work Together
 
-Installation instructions will be added after the initial browser testing phase.
+1. The browser reads `manifest.json`.
+2. It loads `detector.js` and `content.js`.
+3. `content.js` initializes the extension.
+4. `MutationObserver` monitors changes to the webpage.
+5. When the webpage changes, `content.js` calls `findSkipButton()`.
+6. `detector.js` searches for an available Skip Ad button.
+7. If an eligible button is found, `content.js` attempts to click it.
 
-The project is being developed with cross-browser compatibility in mind. Actual compatibility will be verified through testing.
+### 5. Learning Resources
 
-## 8. Future Improvements
+Beginners can explore the source code alongside its comments and commit descriptions.
 
-- Implement automatic clicking of available Skip Ad buttons.
-- Explore MutationObserver for efficient webpage monitoring.
-- Improve detection reliability.
-- Test compatibility across Firefox, Chrome, Edge and Brave.
-- Develop an optional extension popup.
-- Add user-configurable settings.
+Recommended concepts to understand before modifying the project:
+- Basic JavaScript syntax
+- Functions and variables
+- HTML and CSS fundamentals
+- DOM manipulation
+- Browser extension architecture
+- JavaScript event-driven programming
 
-## 9. Learning Philosophy
-
-This project follows a learn-by-building approach.
-
-Each development stage introduces a programming or browser technology concept, with explanations provided through code comments, commit descriptions and project documentation.
-
-Beginners are encouraged to explore the source code, understand each component and experiment with the implementation.
-
-10. Contributions
-
-Contributions, suggestions and improvements are welcome.
-
-If you're learning browser extension development, feel free to explore the code and contribute to the project.
-
-Project: AutoSkip YouTube
-Development: Open Source
-License: MIT
+The aim is to understand not only what the code does, but also why each component is necessary.
