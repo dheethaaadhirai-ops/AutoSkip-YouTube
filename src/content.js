@@ -1,33 +1,84 @@
 /**
  * AutoSkip YouTube
  *
- * Main entry point of our browser extension.
+ * Main Entry Point
+ *
+ * Coordinates button detection and automatic clicking.
  */
 
-// Confirm that our content script is running.
 console.log("AutoSkip YouTube: Extension loaded!");
 
-function initializeAutoSkip() {
+// Store buttons that have already been clicked.
+const clickedButtons = new WeakSet();
 
-    console.log("AutoSkip: Waiting for skippable ads...");
+/**
+ * Attempts to locate and click an available Skip Ad button.
+ */
+function attemptSkip() {
 
-    // Check for the Skip Ad button every second.
-    const detectionInterval = setInterval(() => {
+    // Call the detector module.
+    const skipButton = findSkipButton();
 
-        // Call the function defined in detector.js.
-        const skipButton = findSkipButton();
+    // Stop if no button is available.
+    if (!skipButton) {
+        return;
+    }
 
-        // Check whether a visible Skip Ad button was found.
-        if (skipButton) {
+    // Prevent repeated clicks on the same button element.
+    if (clickedButtons.has(skipButton)) {
+        return;
+    }
 
-            console.log("AutoSkip: Skip Ad button detected!");
+    // Remember that this button has been handled.
+    clickedButtons.add(skipButton);
 
-            // Stop checking after finding the button.
-            clearInterval(detectionInterval);
-        }
+    console.log("AutoSkip: Skip Ad button detected!");
 
-    }, 1000);
+    // Click the button provided by YouTube.
+    skipButton.click();
+
+    console.log("AutoSkip: Skip Ad button clicked!");
 }
 
-// Start the extension.
+/**
+ * Initialize the extension.
+ */
+function initializeAutoSkip() {
+
+    console.log("AutoSkip: Monitoring YouTube for skippable ads...");
+
+    // Check immediately when the extension initializes.
+    attemptSkip();
+
+    // Monitor changes to YouTube's webpage.
+    const observer = new MutationObserver(() => {
+
+        // Attempt detection whenever the page changes.
+        attemptSkip();
+
+    });
+
+    // Start observing the webpage.
+    observer.observe(document.documentElement, {
+
+        // Monitor newly added or removed elements.
+        childList: true,
+
+        // Monitor changes inside existing elements.
+        subtree: true,
+
+        // Monitor relevant attribute changes.
+        attributes: true,
+
+        attributeFilter: [
+            "class",
+            "style",
+            "hidden",
+            "disabled",
+            "aria-disabled"
+        ]
+    });
+}
+
+// Start AutoSkip YouTube.
 initializeAutoSkip();
