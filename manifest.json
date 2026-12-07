@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AutoSkip YouTube",
   "version": "1.0.0",
-  "description": "Automatically clicks YouTube's available Skip Ad button.",
+  "description": "Automatically clicks YouTube's available Skip Ad buttons.",
   "permissions": [],
   "host_permissions": [
     "*://www.youtube.com/*"
@@ -13,9 +13,9 @@
         "*://www.youtube.com/*"
       ],
       "js": [
-  "src/detector.js",
-  "src/content.js"
-],
+        "src/detector.js",
+        "src/content.js"
+      ],
       "run_at": "document_idle"
     }
   ]
