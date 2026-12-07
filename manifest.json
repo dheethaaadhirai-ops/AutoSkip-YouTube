@@ -13,8 +13,9 @@
         "*://www.youtube.com/*"
       ],
       "js": [
-        "src/content.js"
-      ],
+  "src/detector.js",
+  "src/content.js"
+],
       "run_at": "document_idle"
     }
   ]
