@@ -8,33 +8,42 @@
 
 console.log("AutoSkip YouTube: Extension loaded!");
 
-// Store buttons that have already been clicked.
-const clickedButtons = new WeakSet();
+const clickedAttempts = new WeakMap();
 
 /**
  * Attempts to locate and click an available Skip Ad button.
  */
 function attemptSkip() {
-
-    // Call the detector module.
     const skipButton = findSkipButton();
 
-    // Stop if no button is available.
     if (!skipButton) {
         return;
     }
 
-    // Prevent repeated clicks on the same button element.
-    if (clickedButtons.has(skipButton)) {
+    const now = Date.now();
+    const lastAttempt = clickedAttempts.get(skipButton) || 0;
+
+    // Retry a visible button after a short delay. This avoids a one-time
+    // .click() call failing silently when YouTube is still updating the control.
+    if (now - lastAttempt < 500) {
         return;
     }
 
-    // Remember that this button has been handled.
-    clickedButtons.add(skipButton);
+    clickedAttempts.set(skipButton, now);
 
     console.log("AutoSkip: Skip Ad button detected!");
 
-    // Click the button provided by YouTube.
+    // Dispatch both the pointer and click events used by YouTube controls.
+    skipButton.dispatchEvent(new MouseEvent("pointerdown", {
+        bubbles: true,
+        cancelable: true,
+        view: window
+    }));
+    skipButton.dispatchEvent(new MouseEvent("pointerup", {
+        bubbles: true,
+        cancelable: true,
+        view: window
+    }));
     skipButton.click();
 
     console.log("AutoSkip: Skip Ad button clicked!");
@@ -44,32 +53,18 @@ function attemptSkip() {
  * Initialize the extension.
  */
 function initializeAutoSkip() {
-
     console.log("AutoSkip: Monitoring YouTube for skippable ads...");
 
-    // Check immediately when the extension initializes.
     attemptSkip();
 
-    // Monitor changes to YouTube's webpage.
     const observer = new MutationObserver(() => {
-
-        // Attempt detection whenever the page changes.
         attemptSkip();
-
     });
 
-    // Start observing the webpage.
     observer.observe(document.documentElement, {
-
-        // Monitor newly added or removed elements.
         childList: true,
-
-        // Monitor changes inside existing elements.
         subtree: true,
-
-        // Monitor relevant attribute changes.
         attributes: true,
-
         attributeFilter: [
             "class",
             "style",
@@ -78,7 +73,9 @@ function initializeAutoSkip() {
             "aria-disabled"
         ]
     });
+
+    // YouTube can update button state without causing an observable mutation.
+    setInterval(attemptSkip, 500);
 }
 
-// Start AutoSkip YouTube.
 initializeAutoSkip();
