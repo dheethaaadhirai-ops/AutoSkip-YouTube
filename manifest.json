@@ -3,7 +3,15 @@
   "name": "AutoSkip YouTube",
   "version": "1.0.0",
   "description": "Automatically clicks YouTube's available Skip Ad buttons.",
-  "permissions": [],
+
+  "browser_specific_settings": {
+  "gecko": {
+    "id": "autoskip-youtube@personal-project"
+  }
+},
+  "permissions": [
+  "nativeMessaging"
+],
   "host_permissions": [
     "*://www.youtube.com/*"
   ],
@@ -17,6 +25,7 @@
         "src/content.js"
       ],
       "run_at": "document_idle"
+    
     }
   ]
 }
